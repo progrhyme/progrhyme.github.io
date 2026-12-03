@@ -1,7 +1,9 @@
 name: Deploy to GitHub Pages
 
-# 公開の切り替えが済むまでは、手動実行だけにする。
 on:
+  push:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:

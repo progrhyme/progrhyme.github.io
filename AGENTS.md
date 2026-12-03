@@ -1,6 +1,6 @@
 # AGENTS.md
 
-個人サイト <https://progrhy.me> のリポジトリ。ページを Go で生成し、GitHub Pages で公開する形に移行中。
+個人サイト <https://progrhy.me> のリポジトリ。ページを Go で生成し、GitHub Pages で公開する。
 
 ## 言語
 
@@ -22,5 +22,5 @@
 
 ## 公開
 
-現行のサイトは、`master` ブランチの内容を配信している。GitHub Pages の設定上のソースは `src` ブランチである。
-`src` に push すると表示が崩れる可能性があるので、push しない。
+`main` に push すると、GitHub Actions(`.github/workflows/deploy.yml`)がサイトを生成して、GitHub Pages にデプロイする。
+push は公開を伴うので、事前に `make test` と `make build` で確認する。
