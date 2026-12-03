@@ -36,4 +36,4 @@ The site is deployed to GitHub Pages by a GitHub Actions workflow (`.github/work
 
 ## Copyright
 
-Copyright &copy; progrhyme 2018
+Copyright &copy; progrhyme 2018-2026

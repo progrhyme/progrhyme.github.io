@@ -36,4 +36,4 @@ GitHub Actions のワークフロー(`.github/workflows/deploy.yml`)で、GitHub
 
 ## Copyright
 
-Copyright &copy; progrhyme 2018
+Copyright &copy; progrhyme 2018-2026
