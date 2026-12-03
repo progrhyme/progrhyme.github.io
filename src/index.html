@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{.Site.Description}}">
+  <meta name="author" content="{{.Site.Author}}">
+  <title>{{.Site.Title}}</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Varela+Round|Nunito:400,700,800">
+  <link rel="stylesheet" href="css/style.css">
+  {{- with .Site.GAMeasurementID}}
+  <script async src="https://www.googletagmanager.com/gtag/js?id={{.}}"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', {{.}});
+  </script>
+  {{- end}}
+</head>
+<body id="page-top">
+  <nav class="nav" id="nav">
+    <div class="container nav-inner">
+      <a class="nav-brand" href="#page-top">{{.Site.Title}}</a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-controls="nav-menu" aria-expanded="false">Menu {{icon "bars"}}</button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a class="nav-link" href="#about">{{.Profile.Heading}}</a></li>
+        <li><a class="nav-link" href="#projects">{{.Links.Heading}}</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="masthead">
+    <h1>{{.Site.Title}}</h1>
+  </header>
+
+  <section id="about" class="about">
+    <div class="container">
+      <div class="narrow">
+        <h2>{{.Profile.Heading}}</h2>
+        <p><span class="strong">{{.Profile.Handle}}</span><br>{{.Profile.Tagline}}</p>
+        {{- range .Profile.Bio}}
+        <p class="bio">{{.}}</p>
+        {{- end}}
+      </div>
+      <div class="social">
+        {{- range .Profile.Social}}
+        <a href="{{.URL}}" target="_blank" rel="noopener" aria-label="{{.Label}}">{{icon .Icon}}</a>
+        {{- end}}
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="projects">
+    <div class="container">
+      <div class="narrow">
+        <h2>{{.Links.Heading}}</h2>
+        <p>{{.Links.Description}}</p>
+      </div>
+      {{- range .Links.Sections}}
+      <div class="card{{if .Archived}} card-archived{{end}}">
+        {{- with .Title}}
+        <h3>{{.}}</h3>
+        {{- end}}
+        {{- with .Description}}
+        <p>{{emphasis .}}</p>
+        {{- end}}
+        {{- range .Groups}}
+        {{- with .Title}}
+        <h3>{{.}}</h3>
+        {{- end}}
+        {{- with .Description}}
+        <p>{{emphasis .}}</p>
+        {{- end}}
+        <ul class="links">
+          {{- range .Links}}
+          <li>{{if .Prefix}}{{icon .Icon}}{{.Prefix}}<a href="{{.URL}}" target="_blank" rel="noopener">{{.Label}}</a>{{else}}<a href="{{.URL}}" target="_blank" rel="noopener">{{icon .Icon}}{{.Label}}</a>{{end}}{{with .Note}} ... {{.}}{{end}}</li>
+          {{- end}}
+        </ul>
+        {{- end}}
+      </div>
+      {{- end}}
+    </div>
+  </section>
+
+  <section class="closing"></section>
+
+  <footer>{{.Site.Copyright}}</footer>
+
+  <script src="js/common.js"></script>
+</body>
+</html>

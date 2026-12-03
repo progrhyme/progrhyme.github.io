@@ -1,26 +1,21 @@
 // sitegen は、https://progrhy.me の静的サイトを生成する。
+//
+// data/ の YAML(何を載せるか)を src/ のテンプレート(どう見せるか)に流し込み、
+// 静的ファイルとあわせて出力先に書き出す。
 package main
 
 import (
 	"flag"
-	"fmt"
 	"log"
-	"os"
 )
 
 func main() {
+	dataDir := flag.String("data", "data", "データのディレクトリ")
+	srcDir := flag.String("src", "src", "テンプレートと静的ファイルのディレクトリ")
 	out := flag.String("out", "site", "生成物の出力先ディレクトリ")
 	flag.Parse()
 
-	if err := run(*out); err != nil {
+	if err := run(*dataDir, *srcDir, *out); err != nil {
 		log.Fatal(err)
 	}
-}
-
-// run は、サイトを outDir に生成する。
-func run(outDir string) error {
-	if err := os.MkdirAll(outDir, 0o755); err != nil {
-		return fmt.Errorf("出力先を作成できない: %w", err)
-	}
-	return nil
 }

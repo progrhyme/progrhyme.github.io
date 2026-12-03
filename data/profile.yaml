@@ -1,0 +1,17 @@
+heading: About Me
+handle: "@progrhyme"
+tagline: Software Engineer. 創作モノ書き。
+bio:
+  - |-
+    Webな会社で、主にサーバーサイドのシステムに携わっています。利用言語はRuby, Goなど。
+    趣味で文芸創作をします。主に短い小説を書きます。ジャンル不定、フィクションです。
+social:
+  - label: Twitter
+    url: https://twitter.com/progrhyme
+    icon: twitter
+  - label: GitHub
+    url: https://github.com/progrhyme
+    icon: github
+  - label: Tumblr
+    url: https://progrhyme.tumblr.com/
+    icon: tumblr-square

@@ -1,0 +1,171 @@
+/* 見た目は Start Bootstrap の Grayscale テーマ(MIT License)を引き継ぐ。 */
+
+:root {
+  --white: #fff;
+  --white-50: rgba(255, 255, 255, 0.5);
+  --gray-200: #e9ecef;
+  --gray-500: #adb5bd;
+  --gray-600: #868e96;
+  --gray-700: #495057;
+  --gray-800: #343a40;
+  --text: #212529;
+  --black: #161616;
+  --primary: #64a19d;
+  --primary-dark: #3c6360;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: 'Nunito', sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  letter-spacing: 0.0625em;
+  color: var(--text);
+}
+h1, h2, h3 { margin: 0 0 0.5rem; font-weight: 500; line-height: 1.2; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.3rem; }
+p { margin: 0 0 1rem; font-size: 0.9rem; }
+ul { margin: 0 0 1rem; }
+a { color: var(--primary); text-decoration: none; }
+a:hover, a:focus { color: var(--primary-dark); }
+section[id] { scroll-margin-top: 70px; }
+
+.icon { height: 1em; width: auto; fill: currentColor; vertical-align: -0.125em; }
+
+.container { width: 100%; margin: 0 auto; padding: 0 15px; }
+.narrow { margin: 0 auto; }
+
+/* ナビゲーション */
+.nav {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 10;
+  min-height: 56px;
+  padding: 0.5rem 1rem;
+  background-color: var(--white);
+}
+.nav-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+.nav-brand { padding: 0.6rem 0; font-size: 1.2rem; font-weight: 700; color: var(--black); }
+.nav-toggle {
+  padding: 0.75rem;
+  font: inherit;
+  font-size: 80%;
+  color: var(--primary);
+  background: none;
+  border: 1px solid var(--primary);
+  border-radius: 0.25rem;
+  cursor: pointer;
+}
+.nav-menu { display: none; width: 100%; margin: 0; padding: 0; list-style: none; }
+.nav-menu.open { display: block; }
+.nav-link { display: block; padding: 0.5rem 0; color: var(--black); }
+
+/* 見出し画像 */
+.masthead {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 8rem;
+  padding: 8rem 15px 4rem;
+  text-align: center;
+  background: linear-gradient(to bottom, rgba(22, 22, 22, 0.1) 0%, rgba(22, 22, 22, 0.5) 75%, var(--black) 100%), url('../img/bg-macro-header.jpg') center / cover no-repeat;
+}
+.masthead h1 {
+  margin: 0;
+  font-family: 'Varela Round', sans-serif;
+  font-size: 1.8rem;
+  line-height: 1.8rem;
+  letter-spacing: 0.3rem;
+  text-transform: uppercase;
+  background: linear-gradient(var(--white), rgba(255, 255, 255, 0.2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* 自己紹介 */
+.about {
+  padding: 3rem 0;
+  text-align: center;
+  color: var(--white-50);
+  background: linear-gradient(to bottom, var(--black) 0%, rgba(22, 22, 22, 0.9) 75%, rgba(22, 22, 22, 0.8) 100%);
+}
+.about h2 { margin-bottom: 1.5rem; color: var(--white); }
+.about p { margin-bottom: 2rem; }
+.about .strong { font-weight: bolder; color: var(--gray-500); }
+.bio { white-space: pre-line; }
+.social { display: flex; justify-content: center; margin-top: 1rem; }
+.social a { margin: 0 0.5rem; font-size: 2.5em; }
+.social a:hover { color: rgba(255, 255, 255, 0.9); }
+
+/* リンク集 */
+.projects { padding: 4rem 0; background-color: var(--gray-200); }
+.projects h2 { margin-bottom: 0.6em; font-weight: bolder; text-align: center; color: var(--gray-800); }
+.projects p { margin-bottom: 2em; text-align: center; color: var(--gray-800); }
+.projects .strong { font-weight: bolder; color: var(--black); }
+.card {
+  margin: 0 auto 1.5em;
+  padding: 1.5em 15px 0;
+  background-color: var(--white);
+  border-right: 0.25rem solid var(--primary);
+  border-radius: 0.25rem;
+}
+.card-archived { border-right-color: var(--gray-600); }
+.card h3 { padding-bottom: 0.1em; color: var(--gray-700); }
+.card p { margin-bottom: 0.1em; padding-left: 0.75em; text-align: left; }
+.links { margin: 0.5em 0 calc(1.2em + 1rem); padding-left: 1.5em; list-style: none; color: var(--gray-700); }
+
+/* 末尾の画像とフッター */
+.closing {
+  height: 25vh;
+  min-height: 12rem;
+  background: linear-gradient(to bottom, rgba(22, 22, 22, 0.1) 0%, rgba(22, 22, 22, 0.5) 75%, var(--black) 100%), url('../img/bg-macro-footer.jpg') center / cover no-repeat;
+}
+footer { padding: 4rem 15px; font-size: 80%; text-align: center; color: var(--white-50); background-color: var(--black); }
+
+@media (min-width: 576px) {
+  .container { max-width: 540px; }
+}
+@media (min-width: 768px) {
+  .container { max-width: 720px; }
+  h2 { font-size: 2rem; }
+  h3 { font-size: 1.5rem; }
+  p { font-size: 1rem; }
+  .nav-brand { font-size: 1.4rem; }
+  .masthead h1 { font-size: 4rem; line-height: 4rem; }
+  .about { padding: 4rem 0; }
+  .social a { font-size: 4em; }
+  .projects { padding: 6rem 0; }
+  .closing { min-height: 20rem; }
+}
+@media (min-width: 992px) {
+  .container { max-width: 960px; }
+  .narrow { max-width: 620px; }
+  .card { max-width: 698px; }
+
+  .nav { padding-top: 0; padding-bottom: 0; background-color: transparent; transition: background-color 0.3s ease-in-out; }
+  .nav-toggle { display: none; }
+  .nav-menu { display: flex; width: auto; }
+  .nav-brand { padding: 0.5rem 0; color: rgba(255, 255, 255, 0.75); }
+  .nav-brand:hover { color: rgba(255, 255, 255, 0.75); }
+  .nav-link { padding: 2rem 1.5rem; color: rgba(255, 255, 255, 0.75); }
+  .nav-link:hover { color: rgba(255, 255, 255, 0.75); }
+  .nav.shrink { background-color: var(--white); }
+  .nav.shrink .nav-brand { color: var(--black); }
+  .nav.shrink .nav-link { padding: 1.5rem 1.5rem 1.25rem; color: var(--black); border-bottom: 0.25rem solid transparent; }
+  .nav.shrink .nav-link:hover { color: var(--primary); }
+  .nav.shrink .nav-link.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+  .masthead { height: 40vh; padding-top: 0; padding-bottom: 0; }
+  .masthead h1 { font-size: 4.5rem; line-height: 4.5rem; letter-spacing: 0.6rem; }
+}
+@media (min-width: 1200px) {
+  .container { max-width: 1140px; }
+  .narrow { max-width: 740px; }
+  .card { max-width: 833px; }
+}
