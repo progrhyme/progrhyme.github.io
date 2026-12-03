@@ -10,6 +10,8 @@
 ## 構成
 
 - `cmd/sitegen/`: サイトの生成器(Go)
+- `data/`: 載せる内容(YAML)。文章、URL、並び順を持ち、HTML は書かない。説明文の `**…**` は強調になる。
+- `src/`: 見せ方(テンプレート、CSS、JavaScript、画像、アイコン)。文章と URL は書かない。
 - `site/`: 生成物の出力先。Git で管理せず、手で編集しない。
 - `index.html`、`img/`、`js/`、`scss/`、`gulpfile.js`、`package.json`、`package-lock.json`: 作り替え前の gulp 版。作り替えが済むまで、参照用に残す。
 
