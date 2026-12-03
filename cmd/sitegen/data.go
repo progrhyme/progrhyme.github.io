@@ -7,7 +7,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"gopkg.in/yaml.v3"
+	"go.yaml.in/yaml/v4"
 )
 
 // Site は、ページ全体の情報。
@@ -96,9 +96,11 @@ func loadYAML(path string, dest any) error {
 	}
 	defer f.Close()
 
-	dec := yaml.NewDecoder(f)
-	dec.KnownFields(true)
-	if err := dec.Decode(dest); err != nil && !errors.Is(err, io.EOF) {
+	loader, err := yaml.NewLoader(f, yaml.WithKnownFields())
+	if err != nil {
+		return fmt.Errorf("%s を読み込めない: %w", path, err)
+	}
+	if err := loader.Load(dest); err != nil && !errors.Is(err, io.EOF) {
 		return fmt.Errorf("%s を読み込めない: %w", path, err)
 	}
 	return nil
