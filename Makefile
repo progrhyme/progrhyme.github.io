@@ -1,17 +1,13 @@
-.PHONY: default build cname clean publish
+.PHONY: all build test clean
 
-default: publish
+all: build
 
-build:
-	gulp
+build: clean
+	go run ./cmd/sitegen
 
-cname:
-	echo progrhy.me > dist/CNAME
+test:
+	go vet ./...
+	go test ./...
 
 clean:
-	rm -rf dist/*
-
-publish: clean build cname
-	cd dist && git add . \
-		&& git commit -m "make publish" \
-		&& git push origin master
+	rm -rf site

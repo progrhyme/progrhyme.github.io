@@ -10,3 +10,6 @@
 # Editor artifacts
 /\.vscode/
 *\.sw[pon]
+
+# Generated site
+/site/
