@@ -1,54 +1,38 @@
 # progrhyme's site
 
-My personal landing page - https://progrhy.me .
+[English](README_en.md)
 
-## Branches
+progrhyme の個人サイト <https://progrhy.me> のソースです。
 
-- `src` ... Source codes and materials to build & publish site.
-- `master` ... Contents to be published as HTML.
+## 構成
 
-## How to develop
+- `data/`: 載せる内容(YAML)
+- `src/`: テンプレート、CSS、JavaScript、画像、アイコン
+- `cmd/sitegen/`: `data/` と `src/` からサイトを生成する Go のプログラム
+- `site/`: 生成物の出力先(Git で管理しない)
 
-### Prerequisites
+## 開発
 
-- [Node.js](https://nodejs.org/)
-- [Gulp](https://gulpjs.com/)
-- [GNU make](https://www.gnu.org/software/make/manual/make.html)
-
-### Prepare
+[Go](https://go.dev/) と GNU Make が必要です。Go の版は `go.mod` を参照してください。
 
 ```sh
-# install node modules
-npm install
-
-# clone into subdirectory dist/
-git clone -b master git@github.com:progrhyme/progrhyme.github.io.git dist
+make build   # site/ を作り直して、サイトを生成する
+make test    # go vet と go test を実行する
+make clean   # site/ を削除する
 ```
 
-### Build site locally
+生成した `site/index.html` を、ブラウザで開いて確認します。
 
-```sh
-gulp
-```
+掲載内容を変えるときは、`data/` の YAML を編集します。説明文の `**…**` は強調になります。
 
-This creates whole site contents under `dist/`.  
-You can browse <u>dist/index.html</u> to check if it is fine.
+## 公開
 
-Alternatively, you can run `make build` to build the site.
+GitHub Actions のワークフロー(`.github/workflows/deploy.yml`)で、GitHub Pages にデプロイします。
 
-### Publish
+## クレジット
 
-```sh
-make
-```
-
-This runs `gulp` command and `git push` to the master branch.
-
-## Theme
-
-This site is powered by the awsome [Bootstrap](http://getbootstrap.com/) theme
-[Grayscale](http://startbootstrap.com/template-overviews/grayscale/) which is created by
-[Start Bootstrap](http://startbootstrap.com/).
+- デザインは、[Start Bootstrap](https://startbootstrap.com/) のテーマ [Grayscale](https://startbootstrap.com/theme/grayscale)(MIT License)を基にしています。
+- アイコンは、[Font Awesome Free](https://fontawesome.com/)([CC BY 4.0](https://fontawesome.com/license/free))を使っています。
 
 ## Copyright
 
