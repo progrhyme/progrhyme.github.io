@@ -5,6 +5,7 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"testing/fstest"
 )
 
 const (
@@ -59,6 +60,26 @@ func TestRunRejectsBadData(t *testing.T) {
 				t.Errorf("run() = %v, %q を含むエラーを期待", err, tt.want)
 			}
 		})
+	}
+}
+
+func TestAssetURLChangesWithContent(t *testing.T) {
+	url := func(body string) string {
+		t.Helper()
+		got, err := assetURL(fstest.MapFS{"a.css": {Data: []byte(body)}})("a.css")
+		if err != nil {
+			t.Fatal(err)
+		}
+		return got
+	}
+	if !strings.HasPrefix(url("x"), "a.css?v=") {
+		t.Errorf("assetURL() = %q", url("x"))
+	}
+	if url("x") == url("y") {
+		t.Errorf("内容が違うのに同じ URL: %q", url("x"))
+	}
+	if _, err := assetURL(fstest.MapFS{})("a.css"); err == nil {
+		t.Error("ないファイルがエラーにならない")
 	}
 }
 

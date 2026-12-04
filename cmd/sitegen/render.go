@@ -2,6 +2,7 @@ package main
 
 import (
 	"bytes"
+	"crypto/sha256"
 	"fmt"
 	"html/template"
 	"io/fs"
@@ -46,6 +47,7 @@ func render(srcDir string, page Page) ([]byte, error) {
 	funcs := template.FuncMap{
 		"icon":     iconLoader(os.DirFS(filepath.Join(srcDir, "icons"))),
 		"emphasis": emphasis,
+		"asset":    assetURL(os.DirFS(srcDir)),
 	}
 	tmpl, err := template.New("index.html").Funcs(funcs).ParseFiles(filepath.Join(srcDir, "index.html"))
 	if err != nil {
@@ -57,6 +59,19 @@ func render(srcDir string, page Page) ([]byte, error) {
 		return nil, fmt.Errorf("テンプレートを描画できない: %w", err)
 	}
 	return buf.Bytes(), nil
+}
+
+// assetURL は、静的ファイルのパスに、内容から求めた版を付けて返す関数を作る。
+// 内容が変わると URL も変わるので、キャッシュに残った古いファイルが使われない。
+func assetURL(src fs.FS) func(string) (string, error) {
+	return func(path string) (string, error) {
+		body, err := fs.ReadFile(src, path)
+		if err != nil {
+			return "", fmt.Errorf("静的ファイル %q がない: %w", path, err)
+		}
+		sum := sha256.Sum256(body)
+		return fmt.Sprintf("%s?v=%x", path, sum[:4]), nil
+	}
 }
 
 // iconLoader は、名前に対応する SVG を、ページに埋め込む形で返す関数を作る。
