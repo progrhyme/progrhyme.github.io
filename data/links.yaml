@@ -41,7 +41,7 @@ sections:
           - prefix: "X: "
             label: "@key_amb"
             url: https://x.com/key_amb
-            icon: twitter
+            icon: x-twitter
           - prefix: "GitHub: "
             label: "@key-amb"
             url: https://github.com/key-amb

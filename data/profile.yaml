@@ -8,7 +8,7 @@ bio:
 social:
   - label: X
     url: https://x.com/progrhyme
-    icon: twitter
+    icon: x-twitter
   - label: GitHub
     url: https://github.com/progrhyme
     icon: github
