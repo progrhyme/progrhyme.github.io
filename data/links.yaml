@@ -19,28 +19,12 @@ sections:
             url: https://progrhy.me/tech-notes/
             icon: file-alt
             note: IT関連の技術メモ
-          - label: progrhyme's Tech Wiki
-            url: https://sites.google.com/site/progrhymetechwiki/
-            icon: sticky-note
-            note: （旧）IT関連の技術メモ。上のサイトに移行中
-          - label: progrhyme's Wiki
-            url: https://sites.google.com/site/progrhymewiki/
-            icon: sticky-note
-            note: ジャンルフリーのメモ帳
       - title: Other
         links:
           - prefix: "Qiita: "
             label: "@progrhyme"
             url: https://qiita.com/progrhyme
             icon: comment
-          - prefix: "カクヨム: "
-            label: "@progrhyme"
-            url: https://kakuyomu.jp/users/progrhyme
-            icon: edit
-          - label: お題箱 - @progrhyme
-            url: https://odaibako.net/u/progrhyme
-            icon: clipboard-list
-            note: 文芸創作の「お題」を受け付けています。
   - title: 旧アカウント
     description: 以前に使っていた**@key_amb（きいあむ）**というアカウントに関するサイト/ページです。
     archived: true
@@ -54,9 +38,9 @@ sections:
             url: https://l-keyamb.hatenablog.com/
             icon: tag
             note: 過去の日常ブログ
-          - prefix: "Twitter: "
+          - prefix: "X: "
             label: "@key_amb"
-            url: https://twitter.com/key_amb
+            url: https://x.com/key_amb
             icon: twitter
           - prefix: "GitHub: "
             label: "@key-amb"

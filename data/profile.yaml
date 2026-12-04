@@ -1,13 +1,13 @@
 heading: About Me
 handle: "@progrhyme"
-tagline: Software Engineer. 創作モノ書き。
+tagline: Software Engineer. Vibe Coder.
 bio:
   - |-
-    Webな会社で、主にサーバーサイドのシステムに携わっています。利用言語はRuby, Goなど。
-    趣味で文芸創作をします。主に短い小説を書きます。ジャンル不定、フィクションです。
+    Web系の会社で、ソフトウェアエンジニアリングに携わっています。
+    AIを活用して、趣味で個人開発をしています。
 social:
-  - label: Twitter
-    url: https://twitter.com/progrhyme
+  - label: X
+    url: https://x.com/progrhyme
     icon: twitter
   - label: GitHub
     url: https://github.com/progrhyme
