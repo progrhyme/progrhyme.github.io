@@ -38,8 +38,7 @@ sections:
             url: https://l-keyamb.hatenablog.com/
             icon: tag
             note: 過去の日常ブログ
-          - prefix: "X: "
-            label: "@key_amb"
+          - label: "@key_amb"
             url: https://x.com/key_amb
             icon: x-twitter
           - prefix: "GitHub: "

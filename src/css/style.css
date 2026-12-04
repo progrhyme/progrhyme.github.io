@@ -120,6 +120,7 @@ section[id] { scroll-margin-top: 70px; }
 .card p { margin-bottom: 0.1em; padding-left: 0.75em; text-align: left; }
 .links { margin: 0.5em 0 calc(1.2em + 1rem); padding-left: 1.5em; list-style: none; color: var(--gray-700); }
 .links:last-child { margin-bottom: 0; }
+.links .icon { width: 1.25em; margin-right: 0.25em; }
 
 /* 末尾の画像とフッター */
 .closing {
