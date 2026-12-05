@@ -1,0 +1,56 @@
+heading: Portfolio
+description: GitHub で公開している OSS です。
+repo_link_label: GitHub で見る
+site_link_label: サイトを見る
+# repo は github.com 以下のパス。name を省くと、リポジトリ名になる。
+# icon は src/icons/ のファイル名。
+items:
+  - repo: progrhyme/hugo-theme-bootie-docs
+    name: bootie-docs
+    icon: book
+    language: HTML
+    description: ドキュメント向けのシンプルな Hugo テーマ
+    site: https://progrhyme.github.io/bootie-docs-demo/
+  - repo: progrhyme/xvoke
+    icon: diagram-project
+    language: Go / Claude Code
+    description: AI エージェントによるプロジェクト横断の作業を標準化する Claude Code プラグイン
+  - repo: progrhyme/agent-skill-al
+    name: AL
+    icon: bolt
+    language: Agent Skill
+    description: プロンプトとスキルに別名を付けて呼び出すランチャー
+  - repo: progrhyme/shove
+    icon: vial
+    language: Shell
+    description: prove に似たシェルスクリプト向けのテストツール
+  - repo: progrhyme/shelp
+    icon: box-open
+    language: Go
+    description: Git を使うシェルスクリプト向けのパッケージマネージャー
+    site: https://go-shelp.netlify.app/
+  - repo: binqry/binq
+    icon: download
+    language: Go
+    description: Go で書いた軽量なソフトウェアインストーラー
+    site: https://binqry.github.io/
+  - repo: progrhyme/gcloud-prompt
+    icon: cloud
+    language: Shell
+    description: gcloud の設定情報を Bash / Zsh のプロンプトに表示する
+  - repo: progrhyme/fireap
+    icon: fire
+    language: Ruby
+    description: Consul クラスタ上で動く高速なタスクランナー
+    site: https://progrhyme.github.io/fireap-doc/
+  - repo: progrhyme/poloxy
+    icon: bell
+    language: Ruby
+    description: アラート通知をバッファリングするプロキシ
+    site: https://progrhyme.github.io/poloxy-doc/
+  - repo: progrhyme/perl5-App-Memcached-CLI
+    name: App-Memcached-CLI
+    icon: database
+    language: Perl
+    description: Memcached の対話型 / バッチ型 CLI
+    site: https://metacpan.org/release/App-Memcached-CLI
